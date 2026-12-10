@@ -4,7 +4,7 @@ Pitch deck for the MUSA 5080 final: a model that forecasts next year's school-ho
 
 Live: https://oscarcarrotluo.github.io/school-streets-pitch/
 
-Arrow keys or space turn the page, N shows the speaker notes, F goes full screen, and hovering a dot at the bottom names its slide. `script.md` has the same notes as plain text. Slides 1 to 17 are the pitch; 18 to 26 are backup for questions.
+Arrow keys or space turn the page, N shows the speaker notes, F goes full screen, and hovering a dot at the bottom names its slide. `script.md` has the same notes as plain text. Slides 1 to 18 are the pitch; 19 to 27 are backup for questions.
 
 The numbers come from the team repo `ppa_final`:
 

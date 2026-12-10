@@ -199,3 +199,7 @@ svg text { font-family: var(--font); font-weight: 700; }
 .tot span { display: block; margin-top: 6px; font-size: 22px; color: #6b6f75; font-weight: 500; }
 .same .art { transition: opacity .5s ease, visibility 0s .5s; }
 .same .art.on { transition: opacity .5s ease; }
+
+/* two figures side by side inside one card */
+.cards .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; }
+.cards .pair small { display: block; margin-top: 8px; font-size: 23px; line-height: 1.25; }
