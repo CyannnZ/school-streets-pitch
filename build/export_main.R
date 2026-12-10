@@ -28,11 +28,11 @@ share <- function(g) {
 z <- rd("zones.rds")$buf800 %>% select(campus_id)
 pc <- rd("panel.rds")
 obs <- pc %>% group_by(campus_id) %>% summarise(k25 = sum(z_ksi_sh[year == 2025]), k5 = sum(z_ksi_sh[year %in% 2021:2025]), .groups = "drop")
-exp26 <- r %>% group_by(campus_id) %>% summarise(score = sum(predicted_score), .groups = "drop")
+exp26 <- r %>% group_by(campus_id) %>% summarise(score = sum(predicted_score), ksi = sum(expected_ksi_crashes), .groups = "drop")
 z <- z %>% left_join(obs, by = "campus_id") %>% left_join(exp26, by = "campus_id")
 z <- st_simplify(z, dTolerance = 40)
 ring <- function(g) lapply(st_cast(st_sfc(g), "POLYGON"), function(p) lapply(p, function(m) as.integer(as.vector(t(round(m[, 1:2] / 10))))))
-zones <- list(id = z$campus_id, k25 = z$k25, k5 = z$k5, score = round(z$score, 3), g = lapply(st_geometry(z), ring))
+zones <- list(id = z$campus_id, k25 = z$k25, k5 = z$k5, score = round(z$score, 3), ksi = round(z$ksi, 4), g = lapply(st_geometry(z), ring))
 
 yr <- rd("panel_street.rds") %>% filter(year >= 2016) %>% group_by(year) %>%
   summarise(ped = sum(s_pedsh), spd = sum(s_spdsh), ksi = sum(s_ksish), .groups = "drop")

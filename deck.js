@@ -56,17 +56,17 @@
     { id: 'title', t: 'lime', h: 'School\nstreets', cover: 1, team: 1, p: 'Forecasting next year\'s school-hour crashes on the streets in front of Philadelphia\'s schools.',
       say: 'Good afternoon. We are Oscar, Chenyan, Xuanyu and Terry. We built a model that forecasts next year\'s school-hour crashes on every street in front of a Philadelphia school, so the city can protect students before the crash.' },
     { id: 'background', t: 'ink', h: 'Background', p: 'Traffic crashes are a leading cause of death for American children. We forecast where they will happen next.', s: [[fmt(US.killed), 'US children 14 and under killed in traffic crashes, 2024'], [fmt(US.injured), `Injured, about ${US.perDayHurt} a day`]],
-      say: `Traffic crashes are a leading cause of death for American children. In 2024, ${fmt(US.killed)} children 14 and under were killed and about 160,000 injured: ${words[US.perDayKilled]} deaths and 440 injuries a day. In Philadelphia, if nothing changes, our model expects ${T.ped} pedestrian crashes and ${T.ksi} that kill or seriously injure someone on school streets in school hours next year. Our goal is to predict where.` },
-    { id: 'ped', t: 'paper', h: 'Pedestrian', p: `Next year we expect ${T.ped} school-hour pedestrian crashes on school streets. ${hood('ped')} carry the most.`, s: [[String(T.ped), 'Expected pedestrian crashes, 2026'], [String(Y25.ped), 'Observed in 2025']],
-      say: `This is where we expect next year's ${T.ped} school-hour pedestrian crashes. ${hood('ped')} carry the most, and the highest single street is ${spoken(U.street[peak('ped')])} at ${school(U.school[peak('ped')])}, about one and a half a year.` },
-    { id: 'spd', t: 'paper', h: 'Speeding', p: `Speeding-related crashes are fewer, about ${T.spd} next year. ${hood('spd')} carry the most.`, s: [[String(T.spd), 'Expected speeding-related crashes, 2026'], [String(Y25.spd), 'Observed in 2025']],
-      say: `Speeding-related crashes are fewer, about ${T.spd} next year. ${hood('spd')} carry the most, and the highest street is ${spoken(U.street[peak('spd')])} at ${school(U.school[peak('spd')])}.` },
-    { id: 'ksi', t: 'paper', h: 'KSI', p: `About ${T.ksi} school-hour crashes next year are expected to kill or seriously injure someone. ${hood('ksi')} carry the most.`, s: [[String(T.ksi), 'Expected KSI crashes, 2026'], [String(Y25.ksi), 'Observed in 2025']],
+      say: `Traffic crashes are a leading cause of death for American children. In 2024, ${fmt(US.killed)} children 14 and under were killed and about 160,000 injured: ${words[US.perDayKilled]} deaths and 440 injuries a day. In Philadelphia, if nothing changes, our model expects ${T.spd} speeding-related crashes, ${T.ped} pedestrian crashes and ${T.ksi} that kill or seriously injure someone on school streets in school hours next year. Our goal is to predict where.` },
+    { id: 'spd', t: 'paper', h: 'Speeding', grp: 'heat', p: `About ${T.spd} school-hour speeding-related crashes are expected on school streets next year. ${hood('spd')} carry the most.`, s: [[String(T.spd), 'Expected speeding-related crashes, 2026'], [String(Y25.spd), 'Observed in 2025']],
+      say: `Here is next year, one crash type at a time, from the smallest impact to the largest. Speeding first: about ${T.spd} school-hour crashes. ${hood('spd')} carry the most, and the highest street is ${spoken(U.street[peak('spd')])} at ${school(U.school[peak('spd')])}.` },
+    { id: 'ped', t: 'paper', h: 'Pedestrian', grp: 'heat', p: `Pedestrian crashes are far more common: ${T.ped} expected next year. ${hood('ped')} carry the most.`, s: [[String(T.ped), 'Expected pedestrian crashes, 2026'], [String(Y25.ped), 'Observed in 2025']],
+      say: `Pedestrian crashes are far more common: about ${T.ped} next year. ${hood('ped')} carry the most, and the highest single street is ${spoken(U.street[peak('ped')])} at ${school(U.school[peak('ped')])}, about one and a half a year.` },
+    { id: 'ksi', t: 'paper', h: 'KSI', grp: 'heat', p: `About ${T.ksi} school-hour crashes next year are expected to kill or seriously injure someone. ${hood('ksi')} carry the most.`, s: [[String(T.ksi), 'Expected KSI crashes, 2026'], [String(Y25.ksi), 'Observed in 2025']],
       say: `And the worst outcome: about ${T.ksi} crashes that kill or seriously injure someone, close to the ${Y25.ksi} we saw in 2025. ${hood('ksi')} carry the most, and the highest single street is ${spoken(U.street[peak('ksi')])} at ${school(U.school[peak('ksi')])}.` },
     { id: 'today', t: 'ink', h: 'Today', p: 'The city ranks school zones by counting the last five years of school-hour crashes.', s: [['2019–23', 'The five years it counted'], ['800 ft', 'Around each school']],
       say: 'How does the city decide today? It counts five years of school-hour crashes within 800 feet of each school: serious injuries, pedestrian crashes and speeding. The final list was edited by hand.' },
-    { id: 'rare', t: 'paper', h: 'Rare', p: 'Serious school-hour crashes are so rare that a five-year count is mostly noise.', s: [[String(Math.round(SP.s_ksish.crashes_per_year_all_streets)), `School-hour KSI crashes a year, all ${fmt(U.id.length)} streets`], [pc(SP.s_ksish.share_zero, 1), 'Street-years with none']],
-      say: `But serious crashes are rare. All ${fmt(U.id.length)} school streets see about ${Math.round(SP.s_ksish.crashes_per_year_all_streets)} a year. In 2025 only ${zKsi25} of ${zData} school zones had one, and over five years most had none. A count of something this rare is mostly noise.` },
+    { id: 'coverage', t: 'paper', h: 'Coverage', p: 'A five-year count of serious crashes is zero in most school zones, so it cannot rank them. The forecast covers every one.', s: [[pc(zNone5 / zData), 'School zones with no school-hour KSI crash, 2021–25'], [fmt(U.id.length), 'School streets the forecast scores: all of them']],
+      say: `A count also leaves most of the city blank. Serious school-hour crashes are rare, about ${Math.round(SP.s_ksish.crashes_per_year_all_streets)} a year, and in 2021 to 2025, ${zNone5} of ${zData} school zones had none. A count scores them all zero and cannot tell them apart. The forecast gives every zone and every street a number.` },
     { id: 'street', t: 'ink', h: 'One street', p: 'We rank each street that fronts a school, about one legal zone long, not the whole school.', s: [[String(D.unit.units.length), 'Streets at Stetson Middle School'], [`${allegheny.n} of ${unitCrashes}`, 'School-hour crashes on E Allegheny Ave']],
       say: `So we rank streets, not schools. One row is one street that fronts one campus, about the legal zone. Stetson Middle School becomes ${words[D.unit.units.length]} rows, and ${allegheny.n} of its ${unitCrashes} school-hour crashes are on East Allegheny Avenue.` },
     { id: 'context', t: 'paper', h: 'Context', p: 'A street\'s own past is not enough. Nearby crashes and road type carry the forecast.', s: [[tried('D.', 'ksi').toFixed(2), 'KSI AUC, own history only'], [tried('A.', 'ksi').toFixed(2), 'With context and road']],
@@ -146,6 +146,7 @@
   /* a heat map: each street's expected crashes spread over a 2,200 ft kernel, shown as crashes per square mile */
   /* place names, each at a school in that part of the city */
   const PLACES = [[962, 'Center City'], [1036, 'North'], [109, 'West'], [1562, 'Northeast'], [705, 'South']];
+  const places = (m) => PLACES.map(([u, n]) => { const [x, y] = m.at(idx[u]); return `<text x="${(x + 12).toFixed(1)}" y="${(y + 5).toFixed(1)}" font-size="15" fill="${C.ink}" stroke="#fff" stroke-width="4" paint-order="stroke" stroke-linejoin="round">${n}</text>`; }).join('');
   const nice = (v) => (v >= 10 ? Math.round(v) : v >= 1 ? v.toFixed(1) : v.toFixed(2));
   const heat = (w, key, MW = 560, MH = 720) => {
     const m = fitMap(MW, MH, 6), cell = 4, nx = Math.ceil(MW / cell), ny = Math.ceil(MH / cell), F = new Float32Array(nx * ny);
@@ -160,7 +161,7 @@
     const cuts = [0.1, 0.25, 0.42, 0.6, 0.8].map((q) => q * mx), cls = (f) => { let c = -1; for (let j = 0; j < 5; j++) if (f >= cuts[j]) c = j; return c; };
     let g = '';
     for (let b = 0; b < ny; b++) { let a = 0; while (a < nx) { const c = cls(F[b * nx + a]); let e = a + 1; while (e < nx && cls(F[b * nx + e]) === c) e++; if (c >= 0) g += `<rect x="${a * cell}" y="${b * cell}" width="${(e - a) * cell}" height="${cell + .6}" fill="${RAMP[c]}"/>`; a = e; } }
-    const map = `<defs><clipPath id="clip-${key}"><path d="${m.outline}" clip-rule="evenodd"/></clipPath></defs>` + m.land(C.land) + `<g clip-path="url(#clip-${key})">${g}</g>` + m.dots(1.4, C.ink, .2) + PLACES.map(([u, n]) => { const [x, y] = m.at(idx[u]); return `<text x="${(x + 12).toFixed(1)}" y="${(y + 5).toFixed(1)}" font-size="15" fill="${C.ink}" stroke="#fff" stroke-width="4" paint-order="stroke" stroke-linejoin="round">${n}</text>`; }).join('');
+    const map = `<defs><clipPath id="clip-${key}"><path d="${m.outline}" clip-rule="evenodd"/></clipPath></defs>` + m.land(C.land) + `<g clip-path="url(#clip-${key})">${g}</g>` + m.dots(1.4, C.ink, .2) + places(m);
     return { map: svg(MW, MH, map), labels: cuts.map((c) => nice(c * per)) };
   };
   const ART = {};
@@ -168,7 +169,7 @@
     const H = heat(M.u[k], k), top = U.id.map((_, i) => i).sort((a, b) => M.u[k][b] - M.u[k][a]).slice(0, 5);
     const ramp = RAMP.map((c, j) => `<span><i style="background:${c}"></i>${H.labels[j]}${j === 4 ? '+' : ''}</span>`).join('');
     const list = top.map((i, j) => `<li><i>${j + 1}</i><div><b>${esc(school(U.school[i]))}</b><span>${esc(tc(U.street[i]))} · ${M.u[k][i].toFixed(2)} a year</span></div></li>`).join('');
-    return `<div class="mapcard wide rise"><div class="hd ramp" style="--i:0"><span>Expected school-hour ${what} crashes per square mile, 2026</span><div class="sw">${ramp}</div></div>
+    return `<div class="mapcard wide rise heatcard"><div class="hd ramp" style="--i:0"><span>Expected school-hour ${what} crashes per square mile, 2026</span><div class="sw">${ramp}</div></div>
       <div class="map" style="--i:1">${H.map}</div><div class="col" style="--i:2"><h4>Highest expected, one street</h4><ol>${list}</ol></div></div>`;
   };
 
@@ -198,8 +199,8 @@
   };
   ART.background = () => `<div class="cards rise" style="grid-template-rows:1.3fr 1fr 1fr auto">
     <div class="card wide lime" style="--i:0"><header><span>Philadelphia, 2026</span><span>Our forecast, if nothing changes</span></header><b>${T.ksi}</b><small>School-hour crashes that kill or seriously injure someone on the streets in front of schools</small></div>
-    <div class="card" style="--i:1"><header><span>Pedestrian</span></header><b>${T.ped}</b><small>School-hour crashes on school streets</small></div>
-    <div class="card" style="--i:2"><header><span>Speeding-related</span></header><b>${T.spd}</b><small>School-hour crashes on school streets</small></div>
+    <div class="card" style="--i:1"><header><span>Speeding-related</span></header><b>${T.spd}</b><small>School-hour crashes on school streets</small></div>
+    <div class="card" style="--i:2"><header><span>Pedestrian</span></header><b>${T.ped}</b><small>School-hour crashes on school streets</small></div>
     <div class="card wide" style="--i:3"><header><span>Our goal</span></header><b class="s">Predict, then protect</b><small>Rank all ${fmt(U.id.length)} school streets by next year's danger, so the city acts before the crash</small></div>
     <div class="src" style="--i:4">US figures: NHTSA, Traffic Safety Facts, 2024 Data: Children (DOT HS 813 811). Philadelphia: our 2026 forecast for the ${fmt(U.id.length)} streets that front a K-12 school, weekdays 7:00–15:59.</div></div>`;
   ART.ped = () => heatArt('ped', 'pedestrian');
@@ -212,12 +213,21 @@
     <div class="card" style="--i:3"><header><span>Reach</span></header><b>800 ft</b><small>Streets around each school</small></div>
     <div class="card" style="--i:4"><header><span>Crash to street</span></header><b>50 ft</b><small>Counting distance</small></div>
     <div class="card wide hot" style="--i:5"><header><span>Philadelphia Code §12-3403</span><span>Hand-edited</span></header><b class="s">7 named, 5 at once</b><small>The list cannot be rebuilt from public data</small></div></div>`;
-  ART.rare = () => {
-    const W = 968, H = 884, m = fitMap(W, 770, 4), on = [], off = [];
-    ZN.id.forEach((_, j) => (ZN.k25[j] > 0 ? on : off).push(j));
-    let g = m.land(C.land) + `<path d="${off.map(m.zone).join('')}" fill="${C.zone}"/>` + on.map((j) => `<path d="${m.zone(j)}" fill="${C.hot}" stroke="#fff" stroke-width="1.5" data-t="${esc(`${ZN.k25[j]} school-hour KSI crash${ZN.k25[j] > 1 ? 'es' : ''} in 2025`)}"/>`).join('');
-    g += `<rect x="0" y="${H - 66}" width="24" height="24" rx="5" fill="${C.hot}"/>` + tx(36, H - 46, `A school-hour KSI crash in 2025: ${zKsi25} of ${zData} school zones`, { size: 25, fill: C.dim }) +
-      `<rect x="0" y="${H - 28}" width="24" height="24" rx="5" fill="${C.zone}"/>` + tx(36, H - 8, `None that year. Over 2021–25, ${zNone5} zones had none at all`, { size: 25, fill: C.dim });
+  ART.coverage = () => {
+    const W = 968, H = 884, PW = 470, PH = 690, top = 96, ok = ZN.id.map((_, j) => j).filter((j) => ZN.k5[j] != null);
+    const left = fitMap(PW, PH, 4), right = fitMap(PW, PH, 4), byK = ok.slice().sort((a, b) => ZN.ksi[a] - ZN.ksi[b]);
+    const q = [0.2, 0.4, 0.6, 0.8].map((p) => ZN.ksi[byK[Math.floor(p * byK.length)]]), shade = (v) => RAMP[q.filter((c) => v >= c).length];
+    const cnt = (k) => (k >= 3 ? RAMP[4] : k === 2 ? RAMP[3] : RAMP[1]);
+    let a = left.land(C.land) + `<path d="${ok.filter((j) => ZN.k5[j] === 0).map(left.zone).join('')}" fill="${C.zone}"/>` +
+      ok.filter((j) => ZN.k5[j] > 0).sort((x, y) => ZN.k5[x] - ZN.k5[y]).map((j) => `<path d="${left.zone(j)}" fill="${cnt(ZN.k5[j])}" data-t="${esc(`${ZN.k5[j]} school-hour KSI crash${ZN.k5[j] > 1 ? 'es' : ''}, 2021–25`)}"/>`).join('');
+    let b = right.land(C.land) + byK.map((j) => `<path d="${right.zone(j)}" fill="${shade(ZN.ksi[j])}" data-t="${esc(`${ZN.ksi[j].toFixed(2)} expected KSI crashes, 2026`)}"/>`).join('');
+    let g = tx(0, 32, 'Five-year count', { size: 32 }) + tx(0, 66, 'School-hour KSI crashes, 2021–25', { size: 22, fill: C.dim }) +
+      tx(498, 32, 'Forecast', { size: 32 }) + tx(498, 66, 'Expected KSI crashes, 2026', { size: 22, fill: C.dim }) +
+      `<g transform="translate(0 ${top})">${a}</g><g transform="translate(498 ${top})">${b}</g>`;
+    const ly = H - 56;
+    g += `<rect x="0" y="${ly}" width="22" height="22" rx="5" fill="${C.zone}"/>` + tx(32, ly + 19, `Zero: ${zNone5} of ${zData} zones`, { size: 22, fill: C.dim }) +
+      [[1, '1'], [2, '2'], [3, '3+']].map(([k, t], i) => `<rect x="${i * 62}" y="${ly + 34}" width="22" height="22" rx="5" fill="${cnt(k)}"/>` + tx(i * 62 + 30, ly + 53, t, { size: 22, fill: C.dim })).join('');
+    g += RAMP.map((c, i) => `<rect x="${498 + i * 40}" y="${ly + 17}" width="36" height="22" rx="5" fill="${c}"/>`).join('') + tx(498 + 5 * 40 + 10, ly + 35, 'Every zone, lower to higher', { size: 22, fill: C.dim });
     return card(svg(W, H, g));
   };
   ART.street = () => {
@@ -290,11 +300,13 @@
       <div class="map" style="--i:1">${map}</div><ol style="--i:2">${P7.map(([u, s, st], j) => `<li><i>${j + 1}</i><div><b>${esc(s)}</b><span>${esc(st)} · our 2026 rank #${pilotRank(u)}</span></div></li>`).join('')}</ol></div>`;
   };
   ART.thanks = () => {
-    const m = fitMap(1040, 952, 8), ok = ZN.id.map((_, j) => j).filter((j) => ZN.score[j] != null).sort((a, b) => ZN.score[a] - ZN.score[b]);
-    const q = [0.2, 0.4, 0.6, 0.8].map((p) => ZN.score[ok[Math.floor(p * ok.length)]]), op = [0.2, 0.36, 0.55, 0.76, 1];
-    let g = m.land(C.ink);
-    ok.forEach((j) => { let c = 0; q.forEach((v) => { if (ZN.score[j] >= v) c++; }); g += `<path d="${m.zone(j)}" fill="${COLOR.lime}" fill-opacity="${op[c]}"/>`; });
-    return svg(1040, 952, g) + `<div class="maptag">Every school zone, shaded by its 2026 forecast</div>`;
+    const MW = 560, MH = 720, m = fitMap(MW, MH, 6), ok = ZN.id.map((_, j) => j).filter((j) => ZN.score[j] != null).sort((a, b) => ZN.score[a] - ZN.score[b]);
+    const q = [0.2, 0.4, 0.6, 0.8].map((p) => ZN.score[ok[Math.floor(p * ok.length)]]), fifth = (v) => q.filter((c) => v >= c).length;
+    const g = m.land(C.land) + ok.map((j) => `<path d="${m.zone(j)}" fill="${RAMP[fifth(ZN.score[j])]}" data-t="${esc(`School zone, 2026 danger score ${ZN.score[j].toFixed(2)}`)}"/>`).join('') + places(m);
+    const ramp = RAMP.map((c, j) => `<span><i style="background:${c}"></i>${['Lowest', '', '', '', 'Highest'][j]}</span>`).join('');
+    const tot = [[T.spd, 'Speeding-related'], [T.ped, 'Pedestrian'], [T.ksi, 'Killed or seriously injured']].map(([v, n]) => `<div><b>${v}</b><span>${n}</span></div>`).join('');
+    return `<div class="mapcard rise"><div class="hd ramp" style="--i:0"><span>Every school zone, shaded by its 2026 forecast (fifths of zones)</span><div class="sw">${ramp}</div></div>
+      <div class="map" style="--i:1">${svg(MW, MH, g)}</div><div class="col" style="--i:2"><h4>Expected school-hour crashes, 2026</h4><div class="tot">${tot}</div><p class="note">All ${fmt(U.id.length)} school streets, every school zone</p></div></div>`;
   };
   /* ── backup ── */
   ART.ranking = () => {
@@ -403,6 +415,7 @@
   const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
   const layer = (t) => { const l = el('i'); l.style.background = COLOR[t]; $('wash').append(l); return l; };
   layer(SLIDES[0].t).style.opacity = 1;
+  $('arts').append(el('div', 'frame'));
   SLIDES.forEach((S, i) => {
     S.wash = i ? layer(S.t) : null;
     const s = (S.el = el('section', 'slide' + (S.cover ? ' cover' : ''))), h = el('h1'), title = S.h.replace('\n', ' ');
@@ -476,6 +489,7 @@
   function turn(i) {
     i = Math.max(0, Math.min(N - 1, i)); if (i === at) return;
     const was = at; at = i; const S = SLIDES[i];
+    stage.classList.toggle('same', was >= 0 && !!S.grp && SLIDES[was].grp === S.grp);
     SLIDES.forEach((q, j) => { q.el.classList.toggle('on', j === i); q.art.classList.toggle('on', j === i); q.el.setAttribute('aria-hidden', String(j !== i)); if (q.wash) q.wash.style.opacity = i >= j ? 1 : 0; dots[j].classList.toggle('on', j === i); dots[j].setAttribute('aria-current', j === i ? 'true' : 'false'); });
     if (was >= 0) still(SLIDES[was].el);
     paint(S.t); hideTip(); if (tagAt >= 0) tag.classList.toggle('cur', tagAt === i);

@@ -1,18 +1,18 @@
 # School Streets: what to say
 
-Oscar Luo, Chenyan Zhao, Xuanyu Zhou and Terry Xu. About 4.5 minutes for slides 1 to 17 (690 words), roughly 16 seconds each; slides 3 to 5 can go quickly. Slides 18 to 26 are backup for questions. Arrow keys or space turn the page, N shows these notes on screen, F goes full screen, and hovering a dot at the bottom names its slide.
+Oscar Luo, Chenyan Zhao, Xuanyu Zhou and Terry Xu. About 4.8 minutes for slides 1 to 17 (717 words), roughly 17 seconds each; slides 3 to 5 share one map card and can go quickly. Slides 18 to 26 are backup for questions. Arrow keys or space turn the page, N shows these notes on screen, F goes full screen, and hovering a dot at the bottom names its slide.
 
 **1 · School streets**
 Good afternoon. We are Oscar, Chenyan, Xuanyu and Terry. We built a model that forecasts next year's school-hour crashes on every street in front of a Philadelphia school, so the city can protect students before the crash.
 
 **2 · Background**
-Traffic crashes are a leading cause of death for American children. In 2024, 1,032 children 14 and under were killed and about 160,000 injured: three deaths and 440 injuries a day. In Philadelphia, if nothing changes, our model expects 163 pedestrian crashes and 49 that kill or seriously injure someone on school streets in school hours next year. Our goal is to predict where.
+Traffic crashes are a leading cause of death for American children. In 2024, 1,032 children 14 and under were killed and about 160,000 injured: three deaths and 440 injuries a day. In Philadelphia, if nothing changes, our model expects 33 speeding-related crashes, 163 pedestrian crashes and 49 that kill or seriously injure someone on school streets in school hours next year. Our goal is to predict where.
 
-**3 · Pedestrian**
-This is where we expect next year's 163 school-hour pedestrian crashes. Logan Square, Cobbs Creek and Olney carry the most, and the highest single street is Market Street at Freire Charter School, about one and a half a year.
+**3 · Speeding**
+Here is next year, one crash type at a time, from the smallest impact to the largest. Speeding first: about 33 school-hour crashes. Hunting Park, Overbrook and Olney carry the most, and the highest street is North Broad Street at Multi-Cultural Academy.
 
-**4 · Speeding**
-Speeding-related crashes are fewer, about 33 next year. Hunting Park, Overbrook and Olney carry the most, and the highest street is North Broad Street at Multi-Cultural Academy.
+**4 · Pedestrian**
+Pedestrian crashes are far more common: about 163 next year. Logan Square, Cobbs Creek and Olney carry the most, and the highest single street is Market Street at Freire Charter School, about one and a half a year.
 
 **5 · KSI**
 And the worst outcome: about 49 crashes that kill or seriously injure someone, close to the 51 we saw in 2025. Hunting Park, Logan Square and Olney carry the most, and the highest single street is West Girard Avenue at High School of the Future.
@@ -20,8 +20,8 @@ And the worst outcome: about 49 crashes that kill or seriously injure someone, c
 **6 · Today**
 How does the city decide today? It counts five years of school-hour crashes within 800 feet of each school: serious injuries, pedestrian crashes and speeding. The final list was edited by hand.
 
-**7 · Rare**
-But serious crashes are rare. All 1,826 school streets see about 42 a year. In 2025 only 37 of 456 school zones had one, and over five years most had none. A count of something this rare is mostly noise.
+**7 · Coverage**
+A count also leaves most of the city blank. Serious school-hour crashes are rare, about 42 a year, and in 2021 to 2025, 330 of 456 school zones had none. A count scores them all zero and cannot tell them apart. The forecast gives every zone and every street a number.
 
 **8 · One street**
 So we rank streets, not schools. One row is one street that fronts one campus, about the legal zone. Stetson Middle School becomes five rows, and 14 of its 19 school-hour crashes are on East Allegheny Avenue.

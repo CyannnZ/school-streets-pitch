@@ -183,3 +183,19 @@ svg text { font-family: var(--font); font-weight: 700; }
 .mapcard ol.ten li > i { width: 30px; height: 30px; font-size: 16px; }
 .mapcard ol.ten li b { font-size: 22px; }
 .mapcard ol.ten li span { font-size: 18px; margin-top: 2px; }
+
+/* heat maps hand over on one steady card: the frame stays white, the maps crossfade */
+.frame { position: absolute; left: 816px; top: 64px; width: 1040px; height: 952px; border-radius: 12px; background: #fff; opacity: 0; pointer-events: none; }
+.portrait .frame { left: 64px; top: 880px; width: 952px; height: 968px; }
+.same .frame { opacity: 1; }
+.same .heatcard { background: transparent; }
+.same .art .heatcard > * { animation: none !important; opacity: 1; }
+
+/* the closing map's totals */
+.tot { display: grid; gap: 0; }
+.tot div { border-top: 2px solid #E2E2DD; padding: 14px 0 12px; }
+.tot div:last-child { border-bottom: 2px solid #E2E2DD; }
+.tot b { display: block; font-size: 64px; line-height: 1; letter-spacing: -.02em; }
+.tot span { display: block; margin-top: 6px; font-size: 22px; color: #6b6f75; font-weight: 500; }
+.same .art { transition: opacity .5s ease, visibility 0s .5s; }
+.same .art.on { transition: opacity .5s ease; }
