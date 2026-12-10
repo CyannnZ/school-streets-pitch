@@ -167,3 +167,19 @@ svg text { font-family: var(--font); font-weight: 700; }
 .tip { position: fixed; z-index: 40; pointer-events: none; background: var(--ink); color: #fff; font: 500 15px/1.45 var(--font); padding: 9px 12px; border-radius: 10px; max-width: 300px; box-shadow: 0 6px 20px rgba(0, 0, 0, .2); }
 .tip b { font-weight: 700; }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01s !important; animation-delay: 0s !important; transition-duration: .01s !important; } }
+
+/* the heat maps, the top ten and the cards on paper pages */
+.deck[data-theme="paper"] .cards .card:not(.ink):not(.lime):not(.hot) { background: #fff; }
+.cards .src { grid-column: 1 / -1; font-size: 20px; font-weight: 500; line-height: 1.3; color: var(--dim); padding: 6px 2px 0; }
+.ramp { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; font-size: 23px; color: #6b6f75; }
+.ramp > span { max-width: 360px; line-height: 1.2; }
+.ramp .sw { display: flex; gap: 3px; }
+.ramp .sw span { display: flex; flex-direction: column; gap: 6px; width: 74px; font-size: 19px; }
+.ramp .sw i { display: block; height: 16px; border-radius: 3px; }
+.mapcard .col { display: flex; flex-direction: column; justify-content: center; min-height: 0; }
+.mapcard .col h4 { font-size: 22px; color: #6b6f75; font-weight: 500; margin-bottom: 12px; }
+.mapcard .col .note { margin-top: 14px; font-size: 18px; line-height: 1.3; color: #6b6f75; font-weight: 500; }
+.mapcard ol.ten li { grid-template-columns: 32px 1fr; gap: 12px; padding: 7px 0; }
+.mapcard ol.ten li > i { width: 30px; height: 30px; font-size: 16px; }
+.mapcard ol.ten li b { font-size: 22px; }
+.mapcard ol.ten li span { font-size: 18px; margin-top: 2px; }

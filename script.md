@@ -1,60 +1,81 @@
 # School Streets: what to say
 
-Oscar Luo, Chenyan Zhao, Xuanyu Zhou and Terry Xu. About 5 minutes for slides 1 to 16, roughly 18 seconds each. Slides 17 to 19 are backup for questions. Arrow keys or space turn the page, N shows these notes on screen, F goes full screen, and hovering a dot at the bottom names its slide.
+Oscar Luo, Chenyan Zhao, Xuanyu Zhou and Terry Xu. About 4.5 minutes for slides 1 to 17 (690 words), roughly 16 seconds each; slides 3 to 5 can go quickly. Slides 18 to 26 are backup for questions. Arrow keys or space turn the page, N shows these notes on screen, F goes full screen, and hovering a dot at the bottom names its slide.
 
 **1 · School streets**
-Good afternoon. We are Oscar, Chenyan, Xuanyu and Terry. Philadelphia can run speed cameras in only five school zones at a time. We built a forecast that ranks every street fronting a K-12 school, so the city can act on next year's danger instead of last year's.
+Good afternoon. We are Oscar, Chenyan, Xuanyu and Terry. We built a model that forecasts next year's school-hour crashes on every street in front of a Philadelphia school, so the city can protect students before the crash.
 
 **2 · Background**
-In December 2023 Pennsylvania renewed Philadelphia's speed-camera program and allowed a pilot in school zones, five at a time. In March 2025 the city's transportation office picked the first seven, on these streets. The cameras are meant to move once the first sites are evaluated, so the city will have to choose again.
+Traffic crashes are a leading cause of death for American children. In 2024, 1,032 children 14 and under were killed and about 160,000 injured: three deaths and 440 injuries a day. In Philadelphia, if nothing changes, our model expects 163 pedestrian crashes and 49 that kill or seriously injure someone on school streets in school hours next year. Our goal is to predict where.
 
-**3 · Today**
-Today the choice is a count. For each school, the city adds up five years of crashes on weekdays between 7 and 4, within 800 feet: five points for a death or serious injury, three for a pedestrian crash, one for speeding. The final list was also edited by hand.
+**3 · Pedestrian**
+This is where we expect next year's 163 school-hour pedestrian crashes. Logan Square, Cobbs Creek and Olney carry the most, and the highest single street is Market Street at Freire Charter School, about one and a half a year.
 
-**4 · Rare**
-The problem is that these crashes are rare. Across all 1,826 school streets there are about 42 serious school-hour crashes a year, and 97.7 percent of street-years have none. A five-year count of something that rare is mostly noise below the very top.
+**4 · Speeding**
+Speeding-related crashes are fewer, about 33 next year. Hunting Park, Overbrook and Olney carry the most, and the highest street is North Broad Street at Multi-Cultural Academy.
 
-**5 · One street**
-We rank streets, not schools. One row is one street that fronts one campus, about the 1,600-foot legal zone. Stetson Middle School, one of the pilot zones, becomes five rows, and fourteen of its nineteen school-hour crashes are on East Allegheny Avenue. The camera goes on a street, so we name the street.
+**5 · KSI**
+And the worst outcome: about 49 crashes that kill or seriously injure someone, close to the 51 we saw in 2025. Hunting Park, Logan Square and Olney carry the most, and the highest single street is West Girard Avenue at High School of the Future.
 
-**6 · Forecast**
-For each street we fit three Poisson regressions, one per crash type, because the outcomes are counts. We train on 2016 to 2022 and test on 2023 to 2025. The city's weights only combine the three forecasts at the end.
+**6 · Today**
+How does the city decide today? It counts five years of school-hour crashes within 800 feet of each school: serious injuries, pedestrian crashes and speeding. The final list was edited by hand.
 
-**7 · Context**
-What carries the forecast? Keep only a street's own past and the AUC for serious crashes falls from 0.80 to 0.55. Nearby crashes and the type of road do the work. Neighbourhood effects, school type and a five-year history term did not help, so we kept the simpler model.
+**7 · Rare**
+But serious crashes are rare. All 1,826 school streets see about 42 a year. In 2025 only 37 of 456 school zones had one, and over five years most had none. A count of something this rare is mostly noise.
 
-**8 · Ranking**
+**8 · One street**
+So we rank streets, not schools. One row is one street that fronts one campus, about the legal zone. Stetson Middle School becomes five rows, and 14 of its 19 school-hour crashes are on East Allegheny Avenue.
+
+**9 · Context**
+What predicts next year? A street's own past is not enough: with only its own history, the AUC for serious crashes falls from 0.80 to 0.55. Crashes nearby, on the school's other streets and in a ring around it, and the type of road do the work.
+
+**10 · Forecast**
+We fit three Poisson regressions, one each for pedestrian, speeding and serious-injury crashes. Trained on 2016 to 2022 and tested on 2023 to 2025, each separates next year's crash streets with an AUC of about 0.80.
+
+**11 · Top ten**
+Adding the three forecasts gives each street one danger score. Six of the ten most dangerous school streets for 2026 are on Broad Street, and the top ten percent of streets carry 43 percent of the expected danger. That is where to start.
+
+**12 · Income**
+Low-income tracts hold 43 percent of school streets, but had 52 percent of serious school-hour crashes in 2023 to 2025 and hold half of our 2026 top ten percent. High-income tracts: 28 percent of streets, 20 percent of both. Protection should start with low-income school streets.
+
+**13 · Schools**
+District high schools have 16 percent of school streets but a quarter of the top ten percent; a high-school street carries 1.5 times the danger of a K-8 street. K-8 schools are 40 percent of streets and a quarter of the list.
+
+**14 · Big roads**
+The road matters most. Major arterials are 11 percent of school streets but two thirds of our top ten percent. Local streets are 41 percent of school streets and none of it.
+
+**15 · Use it**
+How can the city use this? Refit and publish the list every January. Put police and crossing guards on the top streets at arrival and dismissal. Alert parents and map safer routes. Fund more school buses where walking is most dangerous. And add speed cameras, which state law now allows.
+
+**16 · The law**
+In December 2023 Pennsylvania renewed Philadelphia's speed-camera program and allowed cameras in school zones, five at a time. In March 2025 the city named seven pilot zones from past crash counts; six of them are already in our 2026 top fifty. When the cameras move, a forecast shows where danger is heading.
+
+**17 · Thank you**
+This is our forecast for every school zone in Philadelphia next year. Thank you. We are happy to take questions.
+
+**18 · Ranking**  (backup)
 On the test years the forecast separates the streets that go on to have a school-hour pedestrian or serious crash with an AUC of 0.805. The city's five-year count gets 0.722. The gap holds for each crash type and is widest for serious crashes.
 
-**9 · Reach**
-Now the decision itself. We replayed six years, 2020 to 2025, picking sites each year under the same rules, with every forecast trained only on earlier years. The longer the list, the more the forecast wins: ten percent more crash points in the top 18 streets a year, twenty percent more in the top 91.
+**19 · Reach**  (backup)
+We replayed six years, 2020 to 2025, picking sites each year under the same rules, with every forecast trained only on earlier years. The longer the list, the more the forecast wins: ten percent more crash points in the top 18 streets a year, twenty percent more in the top 91.
 
-**10 · Five**
-At exactly five sites, no method wins every year. Over six years the count caught 143 points, the forecast 128, and a rule that needs a street to rank high on both lists caught 130. Single years swing by twenty points, so for the cameras we recommend the rule that needs both.
+**20 · Five**  (backup)
+At exactly five sites, no method wins every year. Over six years the count caught 143 points, the forecast 128, and a rule that needs a street to rank high on both lists caught 130. Single years swing by twenty points.
 
-**11 · Change**
-So here is what changes. Every January the city refits the model and publishes the list and the code. It field-checks the top 18 school streets, not five. And the five cameras go to streets that rank high on both the forecast and the five-year count.
+**21 · 2026 sites**  (backup)
+If asked where the cameras should go in 2026: after skipping streets that already have corridor cameras, the five candidates start with Freire Charter on Market Street and a school at 5612 Greene Street on West Chelten Avenue. Two are already pilot zones.
 
-**12 · 2026**
-For 2026, after skipping streets that already have corridor cameras, the five candidates start with Freire Charter on Market Street and a school at 5612 Greene Street on West Chelten Avenue. Two are already pilot zones, and six of the city's seven pilot zones rank in our top 50.
+**22 · Errors**  (backup)
+Who is hurt when it is wrong? A crash-free low-income street is flagged 2.9 times as often as a high-income one, against 2.0 times for the count. And district K-8 schools are missed: only one in ten of their crash streets is flagged.
 
-**13 · Who gains**
-Who gains? Low-income tracts hold 43 percent of school streets and get 52 percent of the forecast's flags, because that is where next year's crashes happen. The streets that join the list when we switch from the count have twice the crash rate of the streets that leave it.
+**23 · Safeguards**  (backup)
+Refit and publish every year. Show the five-year count beside the forecast. Label existing cameras and record when they start. Keep the 60-day warning and put fines into permanent traffic calming. Report the income mix every year, with review slots for K-8 schools.
 
-**14 · Errors**
-Who is hurt when it is wrong? A crash-free low-income street is flagged 2.9 times as often as a high-income one, against 2.0 times for the count, so fines without benefit fall there. And district K-8 schools are missed: only one in ten of their crash streets is flagged.
+**24 · Checks**  (backup)
+Every check the brief asks for: out-of-time testing, leave-one-council-district-out, Moran's I on residuals with neighbours whose zones do not overlap, confusion matrices and year-by-year results. MAPE is undefined because most counts are zero.
 
-**15 · Safeguards**
-So we recommend safeguards. Refit and publish every year. Show the five-year count beside the forecast. Label existing cameras and record when they start. Keep the 60-day warning and put fines into permanent traffic calming. And report the income mix every year, with review slots for K-8 schools.
+**25 · Calibration**  (backup)
+By decile of the forecast, predicted and observed school-hour points line up. In the top decile the forecast was 1.80 points a street-year and the observed 1.74.
 
-**16 · Thank you**
-A forecast that ranks the whole city better, and tells you where it does not yet. Thank you. We are happy to take questions.
-
-**17 · Checks**  (backup)
-Backup. Every check the brief asks for: out-of-time testing, leave-one-council-district-out, Moran's I on residuals with neighbours whose zones do not overlap, confusion matrices and year-by-year results. MAPE is undefined because most counts are zero.
-
-**18 · Calibration**  (backup)
-Backup. By decile of the forecast, predicted and observed school-hour points line up. In the top decile the forecast was 1.80 points a street-year and the observed 1.74.
-
-**19 · Branches**  (backup)
-Backup. Our two earlier branches shared their inputs. main forecast all-hours crashes and told the fairness story; dev forecast school hours and validated each crash type. dev2 keeps dev's model, replays 5, 18 and 91 sites over six years, adds the both-lists camera rule and asks main's equity questions on one list.
+**26 · Data**  (backup)
+Crashes from OpenDataPhilly and the city's transportation office, 2013 to 2025; school parcels, street centerlines, speed limits and signals; SEPTA bus ridership and ACS income by tract. National figures from NHTSA.
