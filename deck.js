@@ -1,6 +1,6 @@
 /* School Streets: one page a swipe, a scroll gesture, an arrow key, space or a dot. N shows the speaker notes.
    The words go at once and the next ones rise in; the chart fades where it is. Built on the Jetmori deck.
-   The main pages read data_main.js (the team repo's main branch, build/export_main.R); the backup pages and the
+   The main pages read data_main.js (the team repo's quarto branch, build/export_main.R); the backup pages and the
    Stetson drawing read data.js (build/export_dev2.R). Both carry the same 2026 forecast. */
 (function () {
   'use strict';
@@ -261,8 +261,8 @@
     return card(svg(W, H, g));
   };
   ART.context = () => {
-    const rows = [['Final model', 'A.'], ['No year effects', 'B.'], ['Drop 2020–21', 'C.'], ['Own history only', 'D.'], ['No bus riders', 'E.'], ['+ Neighbourhood effects', 'F.'], ['Two-part model', 'G.'], ['All-hours target', 'H.']];
-    const x0 = 370, x1 = 880, v0 = 0.5, v1 = 0.85, X = (v) => x0 + (v - v0) / (v1 - v0) * (x1 - x0), rh = 88, top = 70;
+    const rows = [['Final model', 'A.'], ['No year effects', 'B.'], ['Drop 2020–21', 'C.'], ['Own history only', 'D.'], ['No bus riders', 'E.'], ['+ Neighbourhood effects', 'F.'], ['All-hours target', 'H.']];
+    const x0 = 370, x1 = 880, v0 = 0.5, v1 = 0.85, X = (v) => x0 + (v - v0) / (v1 - v0) * (x1 - x0), rh = 100, top = 70;
     let g = tx(0, 30, 'KSI AUC on 2023–25, school hours, by model variant', { size: 26, fill: C.dim });
     [0.5, 0.6, 0.7, 0.8].forEach((v) => { g += `<line x1="${X(v)}" x2="${X(v)}" y1="${top - 6}" y2="${top + rows.length * rh}" stroke="${C.line}" stroke-width="2"/>` + tx(X(v), top + rows.length * rh + 34, v.toFixed(1), { size: 24, fill: C.dim, a: 'middle' }); });
     rows.forEach(([n, p], i) => {

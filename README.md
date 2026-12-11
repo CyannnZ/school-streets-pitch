@@ -8,10 +8,10 @@ Arrow keys or space turn the page, N shows the speaker notes, F goes full screen
 
 The numbers come from the team repo `ppa_final`:
 
-- `data_main.js`, for the pitch: the 2026 forecast by crash type, school zones, and the comparisons by income, school type and road class, from the main branch.
+- `data_main.js`, for the pitch: the 2026 forecast by crash type, school zones, and the comparisons by income, school type and road class, from the quarto branch, which holds the published report.
 
-      git -C ../ppa_final archive main | tar -x -C /tmp/ppa_main
-      Rscript build/export_main.R /tmp/ppa_main data_main.js
+      git -C ../ppa_final archive quarto | tar -x -C /tmp/ppa_quarto
+      Rscript build/export_main.R /tmp/ppa_quarto data_main.js
 
 - `data.js`, for the backup slides and the Stetson drawing: the six-year replay, camera candidates and calibration, from the dev2 branch. Both branches carry the same 2026 forecast.
 

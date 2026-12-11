@@ -1,7 +1,7 @@
-# Builds data_main.js for the pitch deck from the team repo's main branch: the 2026 forecast for each crash type,
+# Builds data_main.js for the pitch deck from the team repo's published branch (quarto): the 2026 forecast for each crash type,
 # the school zones, and the comparisons by income, school type and road class.
-# Usage, from pitch_deck/: Rscript build/export_main.R <main checkout> data_main.js
-# A checkout without touching your working copy: git -C ../ppa_final archive main | tar -x -C /tmp/ppa_main
+# Usage, from pitch_deck/: Rscript build/export_main.R <quarto checkout> data_main.js
+# A checkout without touching your working copy: git -C ../ppa_final archive quarto | tar -x -C /tmp/ppa_quarto
 suppressPackageStartupMessages({library(sf); library(dplyr); library(tidyr); library(jsonlite)})
 A <- commandArgs(TRUE); R <- A[1]; OUT <- A[2]
 rd <- function(f) readRDS(file.path(R, "data/processed", f))
